@@ -14,19 +14,19 @@ const config={
         {
           "title": "Genome Lockdown",
           "topic": "Biology",
-          "url": "mission-vaults.html?mission=Genome%20Lockdown",
+          "url": "immersive-mission-vaults.html?mission=genome",
           "instructions": "Solve the evidence-based locks and explain your reasoning."
         },
         {
           "title": "Planet in Crisis",
           "topic": "Earth & Environmental Science",
-          "url": "mission-vaults.html?mission=Planet%20in%20Crisis",
+          "url": "immersive-mission-vaults.html?mission=planet",
           "instructions": "Solve the evidence-based locks and explain your reasoning."
         },
         {
           "title": "The Infinity Vault",
           "topic": "Mathematics",
-          "url": "mission-vaults.html?mission=The%20Infinity%20Vault",
+          "url": "immersive-mission-vaults.html?mission=infinity",
           "instructions": "Solve the evidence-based locks and explain your reasoning."
         },
         {
