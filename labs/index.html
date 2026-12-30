@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science Casework | ATCG Learning Academy</title>
+<link rel="stylesheet" href="./casework.css">
+</head>
+<body>
+<header class="topbar">
+  <a id="homeLink" href="../interactive-worlds.html">← ATCG Learning Academy</a>
+  <span>Science Casework · Grades 9–12</span>
+</header>
+<main>
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <p class="eyebrow" id="discipline"></p>
+      <h1 id="title">Science Casework</h1>
+      <p id="intro"></p>
+      <p class="scenario-label" id="setting"></p>
+    </div>
+    <div class="scene" id="scene" role="img" aria-label="Illustrative simulated school science environment"></div>
+  </section>
+  <div class="info-line"><span>Simulated practice data · Not real measurements</span><span>Session stays in this tab · No accounts or AI requests</span></div>
+  <nav class="case-tabs" aria-label="Select investigation" id="caseTabs"></nav>
+  <nav class="stations" id="stations" aria-label="Investigation stations"></nav>
+  <div class="workspace">
+    <section id="task" class="panel main-panel" aria-labelledby="taskTitle"></section>
+    <aside class="sidebar">
+      <section class="panel rx-panel"><div class="section-head"><h2>Mr. Chaplin's RX coach</h2><span class="online-dot" aria-hidden="true"></span></div>
+        <p id="rx" role="status" aria-live="polite"></p><small>Rule-based feedback · not generative AI</small>
+        <button class="text-btn" id="hint" type="button">Get a concept hint</button>
+      </section>
+      <section class="panel"><div class="section-head"><h2>Evidence notebook</h2><span class="counter" id="trialCount"></span></div>
+        <div id="progress"></div><div class="notebook-actions"><button id="csv" type="button">Download trial CSV</button><button id="json" type="button">Download RX log</button></div>
+        <p class="note">Exports contain only simulated trials and interaction events, no names or device identifiers.</p>
+      </section>
+      <section class="panel"><h2>Activity log</h2><ol id="log" class="event-list"></ol></section>
+    </aside>
+  </div>
+  <footer><button id="reset" type="button" class="text-btn">Start a fresh session</button><p>ATCG Learning Academy · Casework model v1.0 · This practice is not a validated assessment or physical laboratory protocol.</p></footer>
+</main>
+<script type="module" src="./casework.mjs"></script>
+</body></html>
