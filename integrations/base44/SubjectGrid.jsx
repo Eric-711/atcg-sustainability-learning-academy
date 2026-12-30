@@ -2,8 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Play } from "lucide-react";
 import { SUBJECTS } from "@/lib/subjects";
 
-// Apply in GameHub Connect only after the GitHub Pages URL has been verified.
+// Use this production launcher only after verifying the GitHub Pages deployment.
 const WORLD_URL = "https://eric-711.github.io/atcg-sustainability-learning-academy/interactive-worlds.html";
+const MISSIONS = { math: "Balance Lab", science: "Watershed Lab", reading: "Story Architect", history: "Time Capsule", geography: "Map Navigator", coding: "Robot Programmer", arts: "Color Studio", health: "Preparedness Planner" };
 
 export default function SubjectGrid({ band, counts }) {
   return (
@@ -17,7 +18,7 @@ export default function SubjectGrid({ band, counts }) {
         return (
           <article
             key={subject.slug}
-            className={`group relative flex min-h-[210px] flex-col justify-between overflow-hidden border border-border/80 bg-card p-4 transition-colors ${subject.edge}`}
+            className={`group relative flex min-h-[238px] flex-col justify-between overflow-hidden border border-border/80 bg-card p-4 transition-colors ${subject.edge}`}
           >
             <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${subject.tint} opacity-80 transition-opacity duration-300 group-hover:opacity-100`} />
             <div className="relative flex items-start justify-between">
@@ -30,7 +31,7 @@ export default function SubjectGrid({ band, counts }) {
               <p className="font-heading text-xl font-semibold leading-tight">{subject.label}</p>
               <p className="mt-1 text-[13px] leading-snug text-muted-foreground">{subject.kicker}</p>
               <a href={href} className={`mt-3 inline-flex min-h-11 items-center gap-2 font-semibold ${subject.accent} hover:underline focus-visible:outline focus-visible:outline-2`}>
-                <Play className="h-4 w-4" /> Play interactive mission
+                <Play className="h-4 w-4" /> Play {MISSIONS[subject.slug] || "mission"}
               </a>
               <Link to="/subjects/$subject" params={{ subject: subject.slug }} search={{ band }} className="flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:underline focus-visible:outline focus-visible:outline-2">
                 Existing runs <ArrowUpRight className="h-3.5 w-3.5" />
