@@ -59,3 +59,4 @@ function slider(get,id,v){const e=get(id);e.value=String(v);e.listeners.input()}
  }
  assert.equal(completed,72); console.log('72/72 mission completion handlers passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
+

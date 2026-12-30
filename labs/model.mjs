@@ -1,6 +1,6 @@
 // ATCG Science Casework v1 — instructional models, not empirical measurements.
 // Deliberately no network, identity, or dependency on a learning-management system.
-export const VERSION = "casework-1.0";
+export const VERSION = "casework-2.0";
 export const MIN_REPLICATES = 3;
 export const MAX_TRIALS = 60;
 export const CASES = {
@@ -150,3 +150,35 @@ export function trialsCSV(state) {
     ...state.trials.map(t=>[VERSION,state.caseId,"true",t.trial,t.level,t.control,t.value,t.detail])];
   return table.map(row=>row.map(csvCell).join(",")).join("\r\n")+"\r\n";
 }
+
+
+// Virtual equipment sequence. Movement is optional via mouse, touch or keyboard.
+// The underlying collect() remains a pure instructional model for testing.
+import {LEARNING} from "./learning-catalog.mjs";
+export function resetEquipment(state,level,control){
+  return {...state,equipment:{step:0,position:0,level,control}};
+}
+export function visitEquipment(state,position){
+  if(state.station!==1||!Number.isInteger(position)||position<0||position>3)return state;
+  const e=state.equipment||{step:0,position:0,level:null,control:null};
+  if(position===e.position)return state;
+  return event({...state,equipment:{...e,position}},"equipment_move",{from:e.position,to:position});
+}
+export function operateEquipment(state,level,control){
+  let e=state.equipment||{step:0,position:0,level,control};
+  if(state.station!==1||state.prediction===null)throw new Error("Complete the briefing before using the equipment.");
+  if(e.level!==level||e.control!==control){state=resetEquipment(state,level,control);e=state.equipment}
+  if(e.position!==e.step){
+    return {state:event(state,"procedure_error",{expected:e.step,actual:e.position}),measured:false,feedback:"Move to "+LEARNING[state.caseId].equipment[e.step].location+" and complete that step before measuring."};
+  }
+  const step=e.step,tool=LEARNING[state.caseId].equipment[step];
+  let next=event({...state,equipment:{...e,step:step+1}},"equipment_action",{step});
+  if(step===3){
+    next=collect(next,level,control);
+    next=resetEquipment(next,level,control);
+    const trial=next.trials.at(-1);
+    return {state:next,measured:true,feedback:"Trial "+trial.trial+" recorded: "+trial.value+" "+CASES[state.caseId].outcomeUnit+"."};
+  }
+  return {state:next,measured:false,feedback:tool.action+" complete. Move to "+LEARNING[state.caseId].equipment[step+1].location+"."};
+}
+export function recordCoachHint(state,topic){return event(state,"coach_hint",{topic})}
