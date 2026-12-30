@@ -1,0 +1,8 @@
+# ATCG Science Casework v2.0
+Three high-school investigations (membrane transport, enzyme activity, land-use runoff). Includes original before/after check forms, movement-responsive four-step equipment sequence, controlled repeated trials, means/ranges, claim and evidence revision, contextual coach and transfer questions, and optional local-device speech. Measurements are simulated. Practice results are not validated grades, actual field observations, or physical lab instructions.
+
+`dashboard.html` offers local history, imported run bundles, a separately labeled 42-run fictional dataset, descriptive paired-check metrics, curriculum notes, and gated pilot teacher controls. `readiness.html` offers self-checks for students/teachers; it uploads nothing. The existing Interactive Worlds support the same minimized run summary format across all eight subjects, three grade bands, and three mission stages. World curriculum mapping remains pending subject review.
+
+Default: no new participant data is transmitted. Device history is optional and must be enabled by the learner. Pilot sharing is disabled unless an approved endpoint is configured. All raw virtual measurements and the RX event ledger stay in-tab; CSV and raw RX JSON are explicit downloads; minimized run summary exports exclude identities and raw responses. Run IDs identify sessions, not unique learners.
+
+Run `node --test tests/science-model.test.mjs tests/science-ui.test.mjs tests/telemetry.test.mjs tests/dashboard.test.mjs` from the repository root. See Academy `docs/ATCG_RESEARCH_PILOT.md` and `docs/ATCG_PILOT_DEPLOYMENT.md` for research framing, data dictionary, limitations, optional Node pilot service and actual-browser release checks.
